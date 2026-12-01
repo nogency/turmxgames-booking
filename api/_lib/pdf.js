@@ -144,23 +144,11 @@ function generateInvoicePDF(data) {
          .text(`✓  Bereits via ${payLabel} bezahlt`, LEFT + 10, paidBoxY + 9);
       afterPayY = paidBoxY + 28;
     } else {
+      // Bewusst KEINE Zahlungsaufforderung (keine Bankdaten, kein Datum): Gezahlt wird auf die Rechnung,
+      // die nach dem Event kommt (Entscheidung 30.11.2026; vorher "Bitte überweisen bis Buchung + 14 Tage").
       doc.font('Helvetica').fontSize(9).fillColor('#1a1a1a')
          .text(payLabel, LEFT, payY + 12);
       afterPayY = payY + 26;
-
-      // ── BANK DETAILS ──
-      if (data.bankIban) {
-        const bankY = payY + 34;
-        doc.rect(LEFT, bankY, W, 80).fillAndStroke('#fff8f0', '#f5c99a');
-        doc.font('Helvetica-Bold').fontSize(8.5).fillColor('#c0392b')
-           .text(`BITTE ÜBERWEISEN SIE DEN BETRAG BIS ZUM ${data.dueDate}`, LEFT + 10, bankY + 10);
-        doc.font('Helvetica').fontSize(9).fillColor('#1a1a1a')
-           .text(`Kontoinhaber: ${data.bankOwner}`, LEFT + 10, bankY + 26)
-           .text(`IBAN:  ${data.bankIban}`, LEFT + 10, bankY + 40)
-           .text(`BIC:   ${data.bankBic || ''}`, LEFT + 10, bankY + 54)
-           .text(`Verwendungszweck: ${data.invoiceNumber}`, LEFT + 10, bankY + 68);
-        afterPayY = bankY + 80;
-      }
     }
 
     // ── FOOTER (auf jeder Seite) ──

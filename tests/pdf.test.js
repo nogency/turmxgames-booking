@@ -36,3 +36,15 @@ test.each([
   expect(pages(buf)).toBeLessThanOrEqual(2);
   fs.writeFileSync(path.join(OUT, `${name}.pdf`), buf);
 });
+
+// 30.11.2026: Auf der AB steht keine Zahlungsaufforderung mehr (gezahlt wird auf die Rechnung nach dem Event)
+test('Rechnung: keine Bankdaten, kein Überweisungsdatum auf der AB', async () => {
+  // Der PDF-Inhalt ist komprimiert → geschriebene Texte direkt an PDFKit mitlesen
+  const PDFDocument = require('pdfkit');
+  const spy = jest.spyOn(PDFDocument.prototype, 'text');
+  await generateInvoicePDF(buildInvoiceData(full, { today: '2026-10-22' }));
+  const texts = spy.mock.calls.map(c => String(c[0])).join('\n');
+  spy.mockRestore();
+  expect(texts).toContain('Kauf auf Rechnung');
+  expect(texts).not.toMatch(/ÜBERWEISEN|IBAN|BIC|Verwendungszweck|Kontoinhaber/);
+});
