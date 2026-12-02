@@ -12,6 +12,9 @@ const COMPANY = {
   email: 'games@turmx.de',
 };
 
+// Hinweis für vor Ort, gleicher Wortlaut in Mail und auf der Erfolgsseite
+const CASHLESS = 'Bitte beachtet: Vor Ort wird bei uns ausschließlich bargeldlos bezahlt.';
+
 function fmtEur(amount) {
   return amount.toFixed(2).replace('.', ',') + ' €';
 }
@@ -151,6 +154,11 @@ function generateInvoicePDF(data) {
       afterPayY = payY + 26;
     }
 
+    // ── VOR ORT: nur bargeldlos (Wunsch 02.12.2026) ──
+    doc.font('Helvetica-Bold').fontSize(9).fillColor('#1a1a1a')
+       .text(CASHLESS, LEFT, afterPayY + 10, { width: W });
+    afterPayY = doc.y;
+
     // ── FOOTER (auf jeder Seite) ──
     const footY = doc.page.height - 95;
     const drawFooter = () => {
@@ -192,4 +200,4 @@ function generateInvoicePDF(data) {
   });
 }
 
-module.exports = { generateInvoicePDF };
+module.exports = { generateInvoicePDF, CASHLESS };
