@@ -46,5 +46,6 @@ test('Rechnung: keine Bankdaten, kein Überweisungsdatum auf der AB', async () =
   const texts = spy.mock.calls.map(c => String(c[0])).join('\n');
   spy.mockRestore();
   expect(texts).toContain('Kauf auf Rechnung');
+  expect(texts).toContain('ausschließlich bargeldlos');   // 02.12.2026
   expect(texts).not.toMatch(/ÜBERWEISEN|IBAN|BIC|Verwendungszweck|Kontoinhaber/);
 });

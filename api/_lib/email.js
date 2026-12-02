@@ -1,4 +1,5 @@
 const { Resend } = require('resend');
+const { CASHLESS } = require('./pdf');   // gleicher Wortlaut wie in der PDF
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
@@ -22,6 +23,7 @@ async function sendInvoiceEmail({ to, invoiceNumber, pdfBuffer, storno }) {
       <p>vielen Dank für deine Buchung bei TurmX Games!</p>
       <p>Im Anhang findest du deine verbindliche Auftragsbestätigung <strong>${invoiceNumber}</strong>.</p>
       <p>Deine Rechnung erhältst du nach deinem Event per E-Mail.</p>
+      <p><strong>${esc(CASHLESS)}</strong></p>
       ${st}
       <p>Bei Fragen erreichst du uns jederzeit unter <a href="mailto:games@turmx.de">games@turmx.de</a> oder 0 172 585 00 55.</p>
       <p>Wir freuen uns auf euren Besuch!</p>
